@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Viva Eladio 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet" />
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    height: 100vh;
+    background: linear-gradient(135deg, #4b002f, #6a0572);
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .fondo-circulos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .circulo {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    filter: blur(35px);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+  .circulo1 {
+    width: 250px;
+    height: 250px;
+    top: 15%;
+    left: 10%;
+    animation-name: flotar1;
+    animation-duration: 18s;
+  }
+  .circulo2 {
+    width: 350px;
+    height: 350px;
+    top: 60%;
+    left: 75%;
+    animation-name: flotar2;
+    animation-duration: 25s;
+  }
+  .circulo3 {
+    width: 150px;
+    height: 150px;
+    top: 40%;
+    left: 45%;
+    animation-name: flotar3;
+    animation-duration: 20s;
+  }
+  .circulo4 {
+    width: 100px;
+    height: 100px;
+    top: 75%;
+    left: 25%;
+    animation-name: flotar4;
+    animation-duration: 22s;
+  }
+  @keyframes flotar1 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(20px, -30px); }
+  }
+  @keyframes flotar2 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-25px, 20px); }
+  }
+  @keyframes flotar3 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(15px, 15px); }
+  }
+  @keyframes flotar4 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-15px, -10px); }
+  }
+  .container {
+    text-align: center;
+    z-index: 10;
+    position: relative; 
+  }
+  .boton {
+    cursor: pointer;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 0;
+    user-select: none;
+    transition: transform 0.1s ease;
+    width: 130px;
+    height: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .boton:active {
+    animation: pulso 0.3s ease forwards;
+  }
+  @keyframes pulso {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.85); }
+    100% { transform: scale(1); }
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+  .mensaje-bonito {
+    position: absolute; 
+    font-size: 1.2em;
+    color: white;
+    background: rgba(107, 3, 45, 0.85);
+    padding: 10px 20px;
+    border-radius: 20px;
+    opacity: 0;
+    transform: scale(0.5);
+    animation: aparecer 3s forwards ease-out;
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+    box-shadow: 0 0 12px rgba(107, 3, 45, 0.7);
+    font-weight: 600;
+    border: 1.5px solid #a52a64;
+  }
+  @keyframes aparecer {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(var(--x), var(--y)) scale(1);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="fondo-circulos">
+    <div class="circulo circulo1"></div>
+    <div class="circulo circulo2"></div>
+    <div class="circulo circulo3"></div>
+    <div class="circulo circulo4"></div>
+  </div>
+
+  <div class="container">
+    <button class="boton" onclick="mostrarMensaje(this)" aria-label="Enviar mensaje bonito">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" >
+        <defs>
+          <radialGradient id="gradPastel" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#9b3a5b" />
+            <stop offset="100%" stop-color="#5e1e60" />
+          </radialGradient>
+          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#520034" flood-opacity="0.6"/>
+          </filter>
+        </defs>
+        <path 
+          filter="url(#shadow)"
+          fill="url(#gradPastel)" 
+          stroke="#4b002f" stroke-width="1.8"
+          d="M12 21.35
+             l-1.45-1.32
+             C5.4 15.36 2 12.28 2 8.5
+             2 5.42 4.42 3 7.5 3
+             c1.74 0 3.41 0.81 4.5 2.09
+             C13.09 3.81 14.76 3 16.5 3
+             19.58 3 22 5.42 22 8.5
+             c0 3.78-3.4 6.86-8.55 11.54
+             L12 21.35z"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const mensajes = [
+      "Eres lo más especial en mi vida",
+      "Me haces feliz con solo existir",
+      "Tu sonrisa es mi lugar favorito",
+      "Contigo todo es más bonito",
+      "No hay día que no piense en ti",
+      "A tu lado todo tiene sentido",
+      "Te valoro más de lo que imaginas",
+      "Gracias por ser tú",
+      "Tu amor es mi mayor tesoro",
+      "Te amo",
+      "Te aprecio",
+      "Me caes bien",
+      "Invitame a Brasil",
+      "Miremos One Piece",
+      "Mentiras",
+      "O si quieres no me niego",
+      "Sigue como siempre haz sido",
+      "Eladio es CHIMBA",
+      "Me enganche al html",
+      "SKADJKSJDKAJSDKSAJ",
+      "En fin",
+      "Te amo",
+      "No me dejes",
+      "Cada dia mas José José",
+      "Osea Migajero",
+      "ASDSDJSJADJKSJKDASK",
+      "Te quiero mucho rabanito",
+      "Cháu"
+    ];
+
+    let indice = 0;
+
+    function mostrarMensaje(boton) {
+      const contenedor = boton.parentElement; // .container
+
+      const mensaje = document.createElement("div");
+      mensaje.className = "mensaje-bonito";
+      mensaje.textContent = mensajes[indice];
+
+     
+      const rangoX = 130;
+      const rangoY = 80;
+
+  
+      const randomX = (Math.random() * rangoX * 2) - rangoX;
+      const randomY = -Math.abs((Math.random() * rangoY) + 30);
+
+      mensaje.style.setProperty("--x", `${randomX}px`);
+      mensaje.style.setProperty("--y", `${randomY}px`);
+
+      
+      const botonRect = boton.getBoundingClientRect();
+      const contenedorRect = contenedor.getBoundingClientRect();
+
+      const xInicial = botonRect.left - contenedorRect.left + botonRect.width / 2;
+      const yInicial = botonRect.top - contenedorRect.top + botonRect.height / 2;
+
+      mensaje.style.left = `${xInicial}px`;
+      mensaje.style.top = `${yInicial}px`;
+
+      contenedor.appendChild(mensaje);
+
+      setTimeout(() => {
+        mensaje.remove();
+      }, 3500);
+
+      indice = (indice + 1) % mensajes.length;
+    }
+  </script>
+
+</body>
+</html>
